@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#18181b">
+    <title>DTF Wrangler | Build Sheet</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/wrangler.js" defer></script>
+</head>
+<body>
+
+<header class="app-header">
+    <a href="/" class="brand" aria-label="DTF Wrangler">
+        <span class="brand-icon">W</span>
+        <span class="brand-name">DTF Wrangler</span>
+    </a>
+    <span class="version">v0.1.0</span>
+</header>
+
+<main class="workspace">
+
+    <section class="page-heading">
+        <h1>Build Sheet</h1>
+        <button id="saveDraft" class="button secondary">
+            Save Draft
+        </button>
+    </section>
+
+    <section class="panel project-settings">
+        <label for="projectName">Project Name</label>
+        <input type="text" id="projectName"
+               placeholder="Enter project name">
+
+        <label for="projectTags" class="small-label">
+            Tags
+        </label>
+        <input type="text" id="projectTags"
+               placeholder="Holiday Party, Customer Name, Sweatshirts">
+        <small>Separate tags with commas.</small>
+    </section>
+
+    <section class="panel film-settings">
+        <h2>Sheet Settings</h2>
+
+        <div class="settings-grid">
+            <div>
+                <label for="filmWidth">Film Width</label>
+                <select id="filmWidth">
+                    <option value="11.5">11.5 inches</option>
+                    <option value="13">13 inches</option>
+                    <option value="22" selected>22 inches</option>
+                    <option value="custom">Custom width</option>
+                </select>
+            </div>
+
+            <div id="customWidthGroup" hidden>
+                <label for="customWidth">Custom Width</label>
+                <input type="number" id="customWidth"
+                       min="1" max="60" step="0.1"
+                       value="22">
+            </div>
+
+            <div>
+                <label for="sheetLength">Sheet Length</label>
+                <input type="number" id="sheetLength"
+                       min="1" step="0.1" value="48">
+            </div>
+
+            <div>
+                <label for="artworkGap">Artwork Spacing</label>
+                <input type="number" id="artworkGap"
+                       min="0" step="0.05" value="0.25">
+            </div>
+        </div>
+
+        <small>All measurements are in inches.</small>
+    </section>
+
+    <div class="builder-layout">
+
+        <section class="panel artwork-panel">
+
+            <div class="section-heading">
+                <h2>Artwork</h2>
+                <span id="artworkCount">0 designs</span>
+            </div>
+
+            <label id="dropZone" class="drop-zone"
+                   for="artworkUpload">
+                <strong>+ Add Artwork</strong>
+                <span>Drop PNG files here or browse</span>
+                <input type="file" id="artworkUpload"
+                       accept="image/png" multiple hidden>
+            </label>
+
+            <div id="uploadStatus" role="status"></div>
+
+            <div id="artworkList" class="artwork-list">
+                <p class="empty-state">
+                    No artwork added yet.
+                </p>
+            </div>
+
+            <div class="artwork-summary">
+                <span>Total Transfers</span>
+                <strong id="totalTransfers">0</strong>
+            </div>
+
+        </section>
+
+        <section class="panel preview-panel">
+
+            <div class="section-heading">
+                <h2>Gang Sheet Preview</h2>
+                <span id="sheetDimensions">22" × 48"</span>
+            </div>
+
+            <div class="preview-toolbar">
+                <button id="autoNest" class="button primary"
+                        disabled>
+                    Auto Nest
+                </button>
+                <button id="clearSheet" class="button secondary"
+                        disabled>
+                    Clear Layout
+                </button>
+            </div>
+
+            <div class="preview-container">
+                <canvas id="sheetCanvas"
+                        width="440" height="960">
+                </canvas>
+            </div>
+
+            <div id="layoutStatus" role="status">
+                Add artwork to begin.
+            </div>
+
+        </section>
+
+    </div>
+
+    <section class="panel production-summary">
+        <h2>Production Summary</h2>
+
+        <div class="summary-grid">
+            <div>
+                <span>Requested Transfers</span>
+                <strong id="summaryRequested">0</strong>
+            </div>
+            <div>
+                <span>Placed Transfers</span>
+                <strong id="summaryPlaced">0</strong>
+            </div>
+            <div>
+                <span>Film Area</span>
+                <strong id="summaryArea">7.33 sq ft</strong>
+            </div>
+            <div>
+                <span>Utilization</span>
+                <strong id="summaryUtilization">0%</strong>
+            </div>
+        </div>
+
+        <button id="exportSheet" class="button primary"
+                disabled>
+            Export Production PNG
+        </button>
+    </section>
+
+</main>
+
+<footer class="app-footer">
+    DTF Wrangler &copy; 2026
+</footer>
+
+</body>
+</html>
